@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101936" />
+  <meta name="description" content="Ночной фонарщик — уютная аркада на реакцию. Лови светлячков и заслоняй фонарь от дождя." />
+  <title>Ночной фонарщик — игра</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell" aria-label="Игра Ночной фонарщик">
+    <canvas id="gameCanvas" aria-label="Игровое поле"></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+
+    <header class="top-ui">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+        <div>
+          <p class="eyebrow">СМЕНА ДО РАССВЕТА</p>
+          <h1>Ночной<br class="mobile-break" /> фонарщик</h1>
+        </div>
+      </div>
+      <button class="sound-button" id="soundButton" type="button" aria-label="Выключить звук" title="Звук: включён">
+        <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+          <path class="sound-wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+          <path class="sound-mute" d="m16 9 5 6m0-6-5 6" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="hud-card score-card">
+        <span class="hud-label">СЧЁТ</span>
+        <strong id="scoreValue">0</strong>
+      </div>
+      <div class="hud-card best-card">
+        <span class="hud-label">РЕКОРД</span>
+        <strong id="bestValue">0</strong>
+      </div>
+      <div class="hud-card lives-card" aria-label="Осталось огоньков">
+        <span class="hud-label">ОГОНЬКИ</span>
+        <div id="livesValue" class="lives-row"></div>
+      </div>
+    </section>
+
+    <div class="state-pill" id="statePill" aria-live="polite">
+      <span class="state-dot"></span>
+      <span id="stateText">Фонарь закрыт</span>
+    </div>
+
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+    <div class="bottom-ui">
+      <p class="control-hint" id="controlHint">Светлячок — открой · дождь — закрой</p>
+      <button class="action-button" id="toggleButton" type="button">
+        <span id="toggleLabel">ОТКРЫТЬ ФОНАРЬ</span>
+        <kbd>SPACE</kbd>
+      </button>
+    </div>
+
+    <section class="screen-layer" id="menuScreen" aria-labelledby="menuTitle">
+      <div class="dialog-card menu-card">
+        <div class="card-spark" aria-hidden="true">✦</div>
+        <p class="dialog-kicker">ТИХАЯ НОЧЬ. ВАЖНАЯ СМЕНА.</p>
+        <h2 id="menuTitle">Сохрани<br />тёплый свет</h2>
+        <p class="dialog-copy">Открой фонарь для светлячка.<br />Закрой его, когда летит капля.</p>
+        <div class="rule-row" aria-hidden="true">
+          <span class="rule-chip"><span class="rule-gold">✦</span> ловить</span>
+          <span class="rule-divider">·</span>
+          <span class="rule-chip"><span class="rule-blue">●</span> заслонять</span>
+        </div>
+        <button class="primary-button" id="startButton" type="button">
+          <span>НАЧАТЬ СМЕНУ</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="dialog-footnote">Нажатие, пробел или касание экрана</p>
+      </div>
+    </section>
+
+    <section class="screen-layer is-hidden" id="gameOverScreen" aria-labelledby="gameOverTitle" aria-hidden="true">
+      <div class="dialog-card gameover-card">
+        <div class="out-flame" aria-hidden="true">✦</div>
+        <p class="dialog-kicker">СОЛНЫШКО УЖЕ БЛИЗКО</p>
+        <h2 id="gameOverTitle">Смена окончена</h2>
+        <p class="dialog-copy">Фонарь отдохнёт — а ты можешь попробовать ещё раз.</p>
+        <div class="result-row">
+          <div><span class="hud-label">ТВОЙ СЧЁТ</span><strong id="finalScore">0</strong></div>
+          <div><span class="hud-label">РЕКОРД</span><strong id="finalBest">0</strong></div>
+        </div>
+        <button class="primary-button" id="restartButton" type="button">
+          <span>ЕЩЁ ОДНУ СМЕНУ</span><span class="button-arrow" aria-hidden="true">↻</span>
+        </button>
+        <button class="text-button" id="menuButton" type="button">В главное меню</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+    <footer class="footer-note"><span>✦</span> один фонарь · одна кнопка <span>✦</span></footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>
